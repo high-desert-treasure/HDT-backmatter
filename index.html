@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High Desert Treasure – Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Desert palette pulled from book illustrations ── */
+    :root {
+      --sky:      #b8e4ec;
+      --sand:     #e8c97a;
+      --sand-mid: #d4a84b;
+      --rust:     #c0622b;
+      --purple:   #7b5ea7;
+      --orange:   #e8762a;
+      --dark:     #3a2a1a;
+      --cream:    #fdf6e3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--sky);
+      color: var(--dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated desert sky gradient ── */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #c8edf5 0%,
+        #ddf2f7 30%,
+        #ede8c4 60%,
+        #e8c97a 80%,
+        #d4a84b 100%
+      );
+      z-index: 0;
+    }
+
+    /* ── Layered rock strata (animated) ── */
+    .strata {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .strata svg {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── Main content card ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 120px;
+      text-align: center;
+    }
+
+    /* ── Title ── */
+    .book-title {
+      font-family: 'Abril Fatface', serif;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .book-title .line1 {
+      display: block;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      color: var(--purple);
+      text-shadow: 3px 3px 0 rgba(0,0,0,.12);
+      animation: fadeDown .8s ease both;
+    }
+
+    .book-title .line2 {
+      display: block;
+      font-size: clamp(3rem, 10vw, 5.2rem);
+      background: linear-gradient(135deg, var(--rust), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      animation: fadeDown .8s .15s ease both;
+    }
+
+    /* ── Under construction badge ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rust);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      animation: fadeUp .8s .6s ease both;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffe082;
+      animation: pulse 1.4s infinite;
+    }
+
+    /* ── Heading & body text ── */
+    h2 {
+      font-family: 'Abril Fatface', serif;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      color: var(--dark);
+      margin-bottom: 14px;
+      animation: fadeUp .8s .7s ease both;
+    }
+
+    .body-text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--dark);
+      max-width: 480px;
+      margin: 0 auto 28px;
+      animation: fadeUp .8s .8s ease both;
+    }
+
+    /* ── Navajo word highlight ── */
+    .navajo {
+      font-style: italic;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    /* ── X marks the spot ── */
+    .x-mark {
+      font-family: 'Abril Fatface', serif;
+      font-size: 3rem;
+      color: var(--dark);
+      opacity: .25;
+      position: absolute;
+      user-select: none;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky-layer"></div>
+
+  <!-- Layered rock strata footer SVG (echoes the book's geology illustrations) -->
+  <div class="strata">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <!-- layer 6 – deepest / darkest -->
+      <path d="M0,180 Q240,160 480,175 Q720,190 960,170 Q1200,150 1440,168 L1440,220 L0,220Z" fill="#8B6340"/>
+      <!-- layer 5 -->
+      <path d="M0,155 Q360,140 720,155 Q1080,170 1440,148 L1440,182 Q1200,164 960,178 Q720,192 480,177 Q240,162 0,180Z" fill="#c0622b"/>
+      <!-- layer 4 – red/rust (petrified layer) -->
+      <path d="M0,135 Q300,118 600,130 Q900,142 1200,125 Q1320,118 1440,130 L1440,152 Q1080,170 720,157 Q360,143 0,157Z" fill="#d4a84b"/>
+      <!-- layer 3 – sandy gold -->
+      <path d="M0,110 Q200,96 440,108 Q680,120 920,104 Q1160,88 1440,108 L1440,133 Q1320,122 1200,129 Q900,144 600,133 Q300,122 0,138Z" fill="#e8c97a"/>
+      <!-- layer 2 – pale sand -->
+      <path d="M0,88 Q360,72 720,86 Q1080,100 1440,82 L1440,112 Q1160,92 920,107 Q680,122 440,111 Q200,100 0,113Z" fill="#c8d8a0" opacity="0.7"/>
+      <!-- layer 1 – top / lightest -->
+      <path d="M0,70 Q180,56 360,68 Q540,80 720,68 Q900,56 1080,65 Q1260,74 1440,62 L1440,88 Q1080,103 720,89 Q360,75 0,91Z" fill="#a8bca0" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="card">
+
+    <!-- Decorative X marks -->
+    <span class="x-mark" style="top:60px;left:12px;">✕</span>
+    <span class="x-mark" style="top:80px;right:8px;font-size:1.8rem;">✕</span>
+
+    <!-- Title -->
+    <h1 class="book-title">
+      <span class="line1">HIGH DESERT</span>
+      <span class="line2">TREASURE</span>
+    </h1>
+
+    <!-- Under construction badge -->
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Coming Soon
+    </div>
+
+    <!-- Heading -->
+    <h2>Something Exciting is on the Way</h2>
+
+    <!-- Body copy -->
+    <p class="body-text">
+      <span class="navajo">Nahasdzáán bii' bił haz'ánígíí doo bíkhagí ílíįgo naalyéhé</span> —
+      treasure all around us. The full online geology companion for
+      <em>High Desert Treasure</em> is currently being built.
+      Check back soon to continue the journey of discovery!
+    </p>
+
+    <!-- Footer credit -->
+    <p style="font-size:.78rem;opacity:.55;letter-spacing:.04em;">
+      © 2025 Navajo Technical University Press &nbsp;·&nbsp;
+      Written by Vandever, RoyChowdhury, James, Kinney &amp; Olsen &nbsp;·&nbsp;
+      Illustrated by Corey Begay
+    </p>
+
+  </div>
+
+</body>
+</html>
